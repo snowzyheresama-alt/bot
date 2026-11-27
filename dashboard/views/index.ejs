@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= botName %> • Tokyo Manji Yönetim Paneli</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="/images/toman-logo.svg" alt="Toman Logo" width="30" height="30" class="d-inline-block align-text-top me-2">
+                <%= botName %> • TOMAN
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <% if (user) { %>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/dashboard">
+                                <i class="fas fa-tachometer-alt me-1"></i> Panel
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                                <% if (user.avatar) { %>
+                                    <img src="https://cdn.discordapp.com/avatars/<%= user.id %>/<%= user.avatar %>.png" class="rounded-circle me-1" width="24" height="24">
+                                <% } else { %>
+                                    <i class="fas fa-user-circle me-1"></i>
+                                <% } %>
+                                <%= user.username || user.id %>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="/dashboard"><i class="fas fa-tachometer-alt me-2"></i>Panel</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="/logout"><i class="fas fa-sign-out-alt me-2"></i>Çıkış Yap</a></li>
+                            </ul>
+                        </li>
+                    <% } else { %>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/login">
+                                <i class="fas fa-sign-in-alt me-1"></i> Giriş Yap
+                            </a>
+                        </li>
+                    <% } %>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1 class="display-4 fw-bold mb-4 text-primary">TOKYO MANJİ ÇETESİ</h1>
+                <p class="lead mb-4"><%= botName %> (Manjiro Sano), <strong><%= serverTitle %></strong> sunucusu için özel olarak hazırlanmış yönetim, kayıt, toplantı ve eğlence botudur.</p>
+                <% if (!user) { %>
+                    <div class="d-grid gap-2 d-md-flex">
+                        <a href="/login" class="btn btn-primary btn-lg">
+                            <i class="fas fa-sign-in-alt me-2"></i>Giriş Yap
+                        </a>
+                        <a href="<%= botInvite %>" target="_blank" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-plus-circle me-2"></i>Botu Ekle
+                        </a>
+                    </div>
+                <% } else { %>
+                    <div class="d-grid gap-2 d-md-flex">
+                        <a href="/dashboard" class="btn btn-primary btn-lg">
+                            <i class="fas fa-tachometer-alt me-2"></i>Panele Git
+                        </a>
+                        <a href="<%= botInvite %>" target="_blank" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-plus-circle me-2"></i>Botu Ekle
+                        </a>
+                    </div>
+                <% } %>
+            </div>
+            <div class="col-md-6 d-none d-md-block">
+                <div class="toman-hero-card text-center">
+                    <img src="/images/toman-logo.svg" class="img-fluid mb-3" style="max-width: 150px;" alt="Tokyo Manji Emblem">
+                    <h3 class="text-primary fw-bold mb-2">Manjiro Sano (Mikey)</h3>
+                    <p class="text-secondary mb-0">"Suçlu çağı ben başlatacağım. Toman, herkesin sırtını yaslayacağı çete olacak!"</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5 g-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-shield-alt me-2 text-primary"></i>
+                            Moderasyon
+                        </h5>
+                        <p class="card-text">Sunucunuzu ban, kick, timeout ve uyarı komutlarıyla koruyun. Özelleştirilebilir moderasyon sistemleri ile sunucunuzu güvende tutun.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-music me-2 text-primary"></i>
+                            Müzik
+                        </h5>
+                        <p class="card-text">Yüksek kaliteli ses ile YouTube, Spotify ve SoundCloud platformlarından müzik çalabilir, kuyruk oluşturup müzik keyfini paylaşabilirsiniz.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-cogs me-2 text-primary"></i>
+                            Özelleştirme
+                        </h5>
+                        <p class="card-text">Hoş geldin mesajları, oto-rol, level sistemi ve daha fazla özelliği sunucunuza göre özelleştirebilirsiniz.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4 g-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-chart-line me-2 text-primary"></i>
+                            Level Sistemi
+                        </h5>
+                        <p class="card-text">Aktif kullanıcıları ödüllendirin. Mesaj ve ses aktivitelerine göre XP kazandırıp seviye atlatabilen güçlü seviye sistemi.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-tasks me-2 text-primary"></i>
+                            Çekiliş Sistemi
+                        </h5>
+                        <p class="card-text">Kolay kullanımlı ve özelleştirilebilir çekiliş sistemi ile sunucu etkinliklerinizi daha eğlenceli hale getirin.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-smile-beam me-2 text-primary"></i>
+                            Eğlence Komutları
+                        </h5>
+                        <p class="card-text">Avatar, banner, aşk-ölçer ve daha fazla eğlence komutuyla sunucunuzu canlandırın.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="py-5 mt-5" style="background-color: var(--bg-tertiary);">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <h2 class="mb-4 text-primary">Toman Karargahını Yönet!</h2>
+                    <p class="lead mb-4">Toplantı çağrıları, resmi duyurular, TM taglı kayıt ve seviye sistemleriyle <%= serverTitle %> kontrol altında.</p>
+                    <div class="d-flex justify-content-center">
+                        <a href="<%= botInvite %>" target="_blank" class="btn btn-primary btn-lg me-3">
+                            <i class="fas fa-plus-circle me-2"></i>Botu Ekle
+                        </a>
+                        <a href="<%= supportServer %>" target="_blank" class="btn btn-outline-primary btn-lg">
+                            <i class="fab fa-discord me-2"></i>Toman Sunucusu
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2026 <%= botName %> • Tokyo Manji Çetesi. Tüm hakları saklıdır.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="<%= supportServer %>" target="_blank" class="text-decoration-none me-3">
+                        <i class="fab fa-discord"></i> Discord
+                    </a>
+                    <a href="https://github.com" target="_blank" class="text-decoration-none me-3">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <a href="https://twitter.com" target="_blank" class="text-decoration-none">
+                        <i class="fab fa-twitter"></i> Twitter
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html> 

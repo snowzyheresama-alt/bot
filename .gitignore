@@ -1,0 +1,9 @@
+node_modules/
+bun.lock
+package-lock.json
+hata.log
+croxydb/croxydb.json
+node_modules/
+.env
+config.json
+ayarlar.json

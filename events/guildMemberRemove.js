@@ -1,0 +1,46 @@
+const Discord = require("discord.js");
+const db = require("croxydb");
+const { TOMAN_COLORS, getBotName } = require("../helpers/tomanTheme");
+
+module.exports = {
+    name: "guildMemberRemove",
+    run: async (client, member) => {
+        try {
+            // HG/BB sistemi
+            const hgbb1 = db.fetch(`hgbb1_${member.guild.id}`);
+            const sayacmessage = db.fetch(`sayacmessage_${member.guild.id}`);
+            if (hgbb1) {
+                const kanal = member.guild.channels.cache.find(c => c.id === hgbb1.channel);
+                if (!kanal) return;
+                if (sayacmessage) {
+                    const cikismesaj = sayacmessage.leaveMsg
+                        .replace("{guild.memberCount}", `${member.guild.memberCount}`)
+                        .replace("{guild.name}", `${member.guild.name}`)
+                        .replace("{owner.name}", `<@${member.guild.ownerId}>`)
+                        .replace("{member}", `<@${member.user.id}>`);
+                    const cikismesajs = new Discord.EmbedBuilder()
+                        .setColor(TOMAN_COLORS.CRIMSON)
+                        .setDescription(`${cikismesaj}`);
+                    try {
+                        kanal.send({ embeds: [cikismesajs] });
+                    } catch (err) { }
+                } else {
+                    const normalmesaj = new Discord.EmbedBuilder()
+                        .setColor(TOMAN_COLORS.CRIMSON)
+                        .setTitle("🏍️ Toman'dan Bir Üye Ayrıldı")
+                        .setThumbnail(member.user.displayAvatarURL({ dynamic: true, size: 256 }))
+                        .setDescription(`📤 | ${member} sunucudan ayrıldı.\n👥 | Sunucumuz **${member.guild.memberCount}** kişi kaldı.`)
+                        .setFooter({ text: `${getBotName()} • Tokyo Manji Çetesi`, iconURL: member.guild.iconURL({ dynamic: true }) || undefined })
+                        .setTimestamp();
+                    try {
+                        kanal.send({ embeds: [normalmesaj] });
+                    } catch (err) {
+                        console.error("Normal mesaj gönderirken bir hata oluştu.");
+                    }
+                }
+            }
+        } catch (err) {
+            console.error("Bir hata oluştu:", err);
+        }
+    }
+};
