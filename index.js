@@ -1,3 +1,14 @@
+const express = require('express');
+const app = express();
+const port = process.env.PORT || 3000;
+
+app.get('/', (req, res) => {
+  res.send('Rimuru bot aktif ve 7/24 çalışıyor!');
+});
+
+app.listen(port, () => {
+  console.log(`Web sunucusu ${port} portunda aktif.`);
+});
 const Discord = require("discord.js");
 const { EmbedBuilder } = require("discord.js")
 const fs = require("fs");
